@@ -1,0 +1,233 @@
+/* Homepage — Benji-style index. Scoped so /blog and /os stay unchanged. */
+
+html:has(.index-page),
+body:has(.index-page) {
+  height: auto;
+  min-height: 100%;
+  background: #fdfdfc;
+  color: #111111;
+}
+
+body:has(.index-page) {
+  font-family: var(--font-sans), "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 460;
+  letter-spacing: -0.30px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body:has(.index-page) ::selection {
+  background: rgba(0, 0, 0, 0.12);
+  color: #111111;
+}
+
+.index-page {
+  --bg: #fdfdfc;
+  --ink: #111111;
+  --dim: rgba(0, 0, 0, 0.42);
+  --rule: rgba(0, 0, 0, 0.13);
+  --size: 14px;
+  --lead: 20px;
+  --weight: 460;
+  /* Inter is wider than FT Regola Neue; tighten tracking so the
+     project lines stay on one row in the 550px column. */
+  --track: -0.30px;
+
+  box-sizing: border-box;
+  width: 582px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 80px 16px 40px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), "Inter", system-ui, sans-serif;
+  font-size: var(--size);
+  line-height: var(--lead);
+  font-weight: var(--weight);
+  letter-spacing: var(--track);
+}
+
+.index-page *,
+.index-page *::before,
+.index-page *::after {
+  box-sizing: border-box;
+}
+
+.index-page h1,
+.index-page h2,
+.index-page p,
+.index-page span,
+.index-page li,
+.index-page a {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.index-page h1,
+.index-page h2,
+.index-page ul,
+.index-page li {
+  padding: 0;
+}
+
+.index-page a {
+  text-decoration: none;
+  transition: none;
+}
+
+.index-page a:hover {
+  opacity: 1;
+}
+
+.index-page a:focus-visible {
+  outline: 1px solid rgba(0, 0, 0, 0.35);
+  outline-offset: 2px;
+}
+
+.index-page::before {
+  content: "";
+  pointer-events: none;
+  z-index: 9;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8rem;
+  background: linear-gradient(
+    180deg,
+    #fff 0,
+    hsla(0, 0%, 100%, 0.738) 19%,
+    hsla(0, 0%, 100%, 0.541) 34%,
+    hsla(0, 0%, 100%, 0.382) 47%,
+    hsla(0, 0%, 100%, 0.278) 56.5%,
+    hsla(0, 0%, 100%, 0.194) 65%,
+    hsla(0, 0%, 100%, 0.126) 73%,
+    hsla(0, 0%, 100%, 0.075) 80.2%,
+    hsla(0, 0%, 100%, 0.042) 86.1%,
+    hsla(0, 0%, 100%, 0.021) 91%,
+    hsla(0, 0%, 100%, 0.008) 95.2%,
+    hsla(0, 0%, 100%, 0.002) 98.2%,
+    hsla(0, 0%, 100%, 0)
+  );
+}
+
+.index-head {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  column-gap: 8px;
+}
+
+.index-page h1 {
+  font-weight: var(--weight);
+}
+
+.index-alt {
+  color: var(--dim);
+}
+
+.index-rule {
+  position: absolute;
+  right: 0;
+  bottom: -11px;
+  left: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+.index-intro {
+  padding-top: 40px;
+  margin-left: -6px;
+}
+
+.index-page .index-intro p {
+  padding: 3px 6px;
+}
+
+.index-dim {
+  color: var(--dim);
+}
+
+.index-groups {
+  padding-top: 24px;
+}
+
+.index-page section {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.index-page section + section {
+  padding-top: 24px;
+}
+
+.index-page h2 {
+  padding-top: 3px;
+  color: var(--dim);
+  font-weight: var(--weight);
+}
+
+.index-page ul {
+  list-style: none;
+  margin: 0 -6px;
+  padding: 0;
+}
+
+.index-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+
+.index-item {
+  display: inline-block;
+  padding: 3px 6px;
+}
+
+.index-note {
+  color: var(--dim);
+}
+
+.index-note.index-break {
+  display: block;
+}
+
+.index-when {
+  flex: none;
+  padding: 3px 6px 0;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Phone: keep the same quiet list, fit the viewport, leave desktop alone. */
+@media (max-width: 640px) {
+  .index-page {
+    width: 100%;
+    padding: 56px 16px 48px;
+  }
+
+  .index-page section {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .index-line {
+    column-gap: 10px;
+  }
+
+  .index-item {
+    min-width: 0;
+    padding-right: 4px;
+  }
+
+  .index-page a.index-name {
+    display: inline-block;
+    padding: 4px 0;
+  }
+}
