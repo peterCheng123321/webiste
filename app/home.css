@@ -191,7 +191,7 @@ body:has(.index-page) ::selection {
   display: block;
 }
 
-.index-when {
+.index-page .index-when {
   flex: none;
   padding: 3px 6px 0;
   font-variant-numeric: tabular-nums;
