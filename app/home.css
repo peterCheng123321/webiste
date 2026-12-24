@@ -9,11 +9,11 @@ body:has(.index-page) {
 }
 
 body:has(.index-page) {
-  font-family: var(--font-sans), "Inter", system-ui, sans-serif;
+  font-family: "Google Sans", system-ui, sans-serif;
   font-size: 14px;
   line-height: 20px;
-  font-weight: 460;
-  letter-spacing: -0.30px;
+  font-weight: 500;
+  letter-spacing: -0.09008px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -30,10 +30,8 @@ body:has(.index-page) ::selection {
   --rule: rgba(0, 0, 0, 0.13);
   --size: 14px;
   --lead: 20px;
-  --weight: 460;
-  /* Inter is wider than FT Regola Neue; tighten tracking so the
-     project lines stay on one row in the 550px column. */
-  --track: -0.30px;
+  --weight: 500;
+  --track: -0.09008px;
 
   box-sizing: border-box;
   width: 582px;
@@ -42,7 +40,7 @@ body:has(.index-page) ::selection {
   padding: 80px 16px 40px;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans), "Inter", system-ui, sans-serif;
+  font-family: var(--font-google-sans), "Google Sans", system-ui, sans-serif;
   font-size: var(--size);
   line-height: var(--lead);
   font-weight: var(--weight);
@@ -127,7 +125,11 @@ body:has(.index-page) ::selection {
   font-weight: var(--weight);
 }
 
-.index-alt {
+.index-page .index-alt,
+.index-page .index-dim,
+.index-page .index-note,
+.index-page .index-when,
+.index-page h2 {
   color: var(--dim);
 }
 
@@ -149,10 +151,6 @@ body:has(.index-page) ::selection {
   padding: 3px 6px;
 }
 
-.index-dim {
-  color: var(--dim);
-}
-
 .index-groups {
   padding-top: 24px;
 }
@@ -168,7 +166,6 @@ body:has(.index-page) ::selection {
 
 .index-page h2 {
   padding-top: 3px;
-  color: var(--dim);
   font-weight: var(--weight);
 }
 
@@ -190,10 +187,6 @@ body:has(.index-page) ::selection {
   padding: 3px 6px;
 }
 
-.index-note {
-  color: var(--dim);
-}
-
 .index-note.index-break {
   display: block;
 }
@@ -201,7 +194,6 @@ body:has(.index-page) ::selection {
 .index-when {
   flex: none;
   padding: 3px 6px 0;
-  color: var(--dim);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

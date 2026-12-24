@@ -1,5 +1,23 @@
 import Link from "next/link"
+import localFont from "next/font/local"
 import "./home.css"
+
+const googleSans = localFont({
+  src: [
+    {
+      path: "./fonts/GoogleSans-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/GoogleSans-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
+  display: "swap",
+  variable: "--font-google-sans",
+})
 
 const EMAIL = "mailto:chengzhongquan0630@gmail.com"
 const GITHUB = "https://github.com/petercheng123321"
@@ -7,7 +25,7 @@ const LINKEDIN = "https://www.linkedin.com/in/zhongquan-cheng/"
 
 export default function Home() {
   return (
-    <main className="index-page">
+    <main className={`${googleSans.className} ${googleSans.variable} index-page`}>
       <header className="index-head">
         <h1>Zhongquan Cheng</h1>
         <p className="index-alt">Peter Cheng</p>
