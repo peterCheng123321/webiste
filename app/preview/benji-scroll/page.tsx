@@ -88,12 +88,14 @@ function NoteBody({ content }: { content: string }) {
         const t = block.trim()
         if (t.startsWith("## ")) return <h3 key={i}>{t.slice(3).replace(/\*\*([^*]+)\*\*/g, "$1")}</h3>
         if (/^\d+\.\s/.test(t) || t.startsWith("- ")) {
+          const ordered = /^\d+\.\s/.test(t)
+          const List = ordered ? "ol" : "ul"
           return (
-            <ul key={i}>
+            <List key={i}>
               {t.split(/\n/).filter(Boolean).map((item, j) => (
                 <li key={j}>{item.replace(/^\d+\.\s|^-\s/, "").replace(/\*\*([^*]+)\*\*/g, "$1")}</li>
               ))}
-            </ul>
+            </List>
           )
         }
         return <p key={i}>{inlineMd(t)}</p>
