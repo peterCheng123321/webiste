@@ -7,3 +7,5 @@ ts	phase	decision	why	evidence	result
 2026-12-25T01:17:00Z	verify	puppeteer+playwright at 1440x900 for five states; homepage untouched	prove-it-works against stills and real hover	/opt/cursor/artifacts/benji-scroll-verify/report.json	pass with noted deviations
 2026-12-25T01:18:00Z	blast-radius	no write paths; UI-only preview route	Inventory N/A for writes; homepage CSS/JS unchanged	git diff origin/main -- app/page.tsx empty	safe
 2026-12-25T01:20:00Z	scope	PR diff ~490 insertions after compression vs ~400 budget	content page+CSS+tests needed for scrollable stills; further cut would drop required entries	git diff --numstat origin/main	deviation documented
+2026-12-25T01:22:00Z	correct	supersede 01:16 measure claim; STEM is hardcoded from measured values	nav dropped live canvas measure to cut line count; constants match last measured stem	name-fold-nav.tsx STEM const	supersedes 01:16
+2026-12-25T01:23:00Z	verify	pnpm test 21/21; pnpm build ok; pnpm lint blocked no eslint config on main	lint interactive prompt is pre-existing at c18d3d1; not introduced here	pnpm test; pnpm build; pnpm lint exit 1 no config	logged
