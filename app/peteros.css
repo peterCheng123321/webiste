@@ -4202,7 +4202,7 @@
   --about-panel: rgba(25, 30, 53, 0.86);
   --about-panel-soft: rgba(33, 39, 68, 0.72);
   --about-text: #eef1ff;
-  --about-muted: #98a2c4;
+  --about-muted: #b2bce0;
   --about-blue: #74a7ff;
   background: #0d1021;
   color: var(--about-text);
@@ -4272,7 +4272,7 @@
 
 .about-toolbar-section {
   padding: 13px 7px 4px;
-  color: #687398;
+  color: #9aa6cc;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -4340,7 +4340,7 @@
   margin-top: auto;
   padding: 11px 7px 2px;
   border-top: 1px solid var(--about-line);
-  color: #7d89ad;
+  color: #aeb8db;
   font-size: 8px;
   letter-spacing: 0.1em;
 }
@@ -4372,7 +4372,7 @@
 }
 
 .about-workspace-head span:last-child {
-  color: #7883a7;
+  color: #a6b2d6;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 8px;
   font-weight: 500;
@@ -4455,7 +4455,7 @@
 
 .about-section-label,
 .about-process-head {
-  color: #7e89ac;
+  color: #aeb8db;
 }
 
 .about-route-track button {
@@ -4474,7 +4474,7 @@
 
 .about-route-index,
 .about-process-row > span:first-child {
-  color: #667297;
+  color: #9aa6cc;
 }
 
 .about-route-readout {

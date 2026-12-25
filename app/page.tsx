@@ -1,222 +1,83 @@
-import Link from "next/link"
-import localFont from "next/font/local"
+import { defaultData } from "@/lib/default-data"
+import { formatPostDate, getAllPosts } from "@/lib/blog"
+import {
+  deloitteExperienceLead,
+  deloitteRoleLine,
+  deloitteStatusLabel,
+} from "@/lib/role"
+import { NameFoldNav } from "@/components/name-fold-nav"
+import { HomeIndex } from "@/components/home-index"
+import { googleSans } from "./fonts/google-sans"
 import "./home.css"
 
-const googleSans = localFont({
-  src: [
-    {
-      path: "./fonts/GoogleSans-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/GoogleSans-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
-  display: "swap",
-  variable: "--font-google-sans",
-})
+/** Re-check Deloitte "incoming" -> live copy after the start date. */
+export const revalidate = 3600
 
-const EMAIL = "mailto:chengzhongquan0630@gmail.com"
-const GITHUB = "https://github.com/petercheng123321"
-const LINKEDIN = "https://www.linkedin.com/in/zhongquan-cheng/"
+const FEATURED_EXPERIENCE_IDS = ["exp0", "res1", "exp1", "res2", "exp2"]
 
 export default function Home() {
+  const {
+    personalInfo,
+    experiences,
+    projects,
+    education,
+    awards,
+    skills,
+    languages,
+  } = defaultData
+
+  const featuredExperiences = FEATURED_EXPERIENCE_IDS.flatMap((id) => {
+    const item = experiences.find((entry) => entry.id === id)
+    return item ? [item] : []
+  })
+
+  const allPosts = getAllPosts()
+  const latestPosts = allPosts.slice(0, 3).map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    date: post.date,
+    formattedDate: formatPostDate(post.date),
+    readingMinutes: post.readingMinutes,
+  }))
+
+  const primaryEdu = education[0]
+
   return (
-    <main className={`${googleSans.className} ${googleSans.variable} index-page`}>
-      <header className="index-head">
-        <h1>Zhongquan Cheng</h1>
-        <p className="index-alt">Peter Cheng</p>
-        <span className="index-rule" aria-hidden="true" />
-      </header>
+    <div className={`${googleSans.className} ${googleSans.variable}`}>
+      <NameFoldNav
+        href="/"
+        scrollToTopOnSameRoute
+        ariaLabel="Zhongquan Cheng — scroll to top"
+      />
+      <main className="index-page">
+        <div className="index-intro">
+          <p>{deloitteRoleLine()}</p>
+          <p className="index-dim">
+            Technology transformation · backend systems · applied research.
+          </p>
+          {primaryEdu ? (
+            <p className="index-dim">{primaryEdu.degree} · WashU.</p>
+          ) : null}
+        </div>
 
-      <div className="index-intro">
-        <p>Analyst 1 · Technology Transformation</p>
-        <p className="index-dim">
-          Technology transformation · backend systems · applied research.
-        </p>
-        <p className="index-dim">M.S. in Computer Science · WashU.</p>
-      </div>
-
-      <div className="index-groups">
-        <section>
-          <h2>Experience</h2>
-          <ul>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <span className="index-name">Deloitte</span>
-                  <span className="index-note">
-                    , Analyst 1 · Technology Transformation
-                  </span>
-                </span>
-                <span className="index-when">Now</span>
-              </p>
-            </li>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <span className="index-name">
-                    AI for Health Institute · WashU
-                  </span>
-                  <span className="index-note">, Graduate Researcher</span>
-                </span>
-                <span className="index-when">Now</span>
-              </p>
-            </li>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <span className="index-name">Undergraduation.com</span>
-                  <span className="index-note">, Backend Engineering Intern</span>
-                </span>
-                <span className="index-when">2025</span>
-              </p>
-            </li>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <span className="index-name">
-                    Syracuse University · Salekin Lab
-                  </span>
-                  <span className="index-note">, Research Assistant</span>
-                </span>
-                <span className="index-when">2025</span>
-              </p>
-            </li>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <span className="index-name">Asia Pulp & Paper</span>
-                  <span className="index-note">, Data Science Intern</span>
-                </span>
-                <span className="index-when">2023</span>
-              </p>
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Projects</h2>
-          <ul>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <span className="index-name">Engineering Course Scheduler</span>
-                  <span className="index-note">
-                    , Full-stack · React, Node, AWS
-                  </span>
-                </span>
-                <span className="index-when">2024</span>
-              </p>
-            </li>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <span className="index-name">ATS — Application Tracker</span>
-                  <span className="index-note">
-                    , AI-assisted application screening
-                  </span>
-                </span>
-                <span className="index-when">2024</span>
-              </p>
-            </li>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <span className="index-name">
-                    IMU Depression-Signal Collector
-                  </span>
-                  <span className="index-note index-break">
-                    Android · sensor + audio pipeline
-                  </span>
-                </span>
-                <span className="index-when">2024</span>
-              </p>
-            </li>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <span className="index-name">Library VR</span>
-                  <span className="index-note">
-                    , Unity · C# · gesture recognition
-                  </span>
-                </span>
-                <span className="index-when">2023</span>
-              </p>
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Notes</h2>
-          <ul>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <Link className="index-name" href="/blog">
-                    Writing & field logs
-                  </Link>
-                </span>
-              </p>
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Elsewhere</h2>
-          <ul>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <a className="index-name" href={EMAIL}>
-                    Email
-                  </a>
-                </span>
-              </p>
-            </li>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <Link className="index-name" href="/blog">
-                    Notes
-                  </Link>
-                </span>
-              </p>
-            </li>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <a
-                    className="index-name"
-                    href={GITHUB}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </span>
-              </p>
-            </li>
-            <li>
-              <p className="index-line">
-                <span className="index-item">
-                  <a
-                    className="index-name"
-                    href={LINKEDIN}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    LinkedIn
-                  </a>
-                </span>
-              </p>
-            </li>
-          </ul>
-        </section>
-      </div>
-    </main>
+        <HomeIndex
+          experiences={featuredExperiences}
+          projects={projects}
+          latestPosts={latestPosts}
+          totalPostCount={allPosts.length}
+          education={education}
+          awards={awards}
+          skills={skills}
+          languages={languages}
+          location={personalInfo.location}
+          deloitteStatusLabel={deloitteStatusLabel()}
+          deloitteExperienceLead={deloitteExperienceLead()}
+          email={personalInfo.email}
+          github={personalInfo.github}
+          linkedin={personalInfo.linkedin}
+        />
+      </main>
+    </div>
   )
 }

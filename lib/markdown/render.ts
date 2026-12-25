@@ -14,7 +14,7 @@ import type { RenderedMarkdown } from "./types"
 import { extractHeadings } from "./headings"
 
 /** Sanitize schema: GFM + pretty-code attributes + safe anchors/images */
-const sanitizeSchema = {
+const sanitizeSchema: NonNullable<Parameters<typeof rehypeSanitize>[0]> = {
   ...defaultSchema,
   attributes: {
     ...defaultSchema.attributes,
