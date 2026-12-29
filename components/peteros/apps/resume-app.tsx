@@ -24,7 +24,7 @@ export function ResumeApp() {
           </div>
           <div>
             <dt>Size</dt>
-            <dd>71 KB</dd>
+            <dd>72 KB</dd>
           </div>
           <div>
             <dt>Format</dt>
