@@ -111,7 +111,7 @@ export const defaultData: WebsiteData = {
       title: "Analyst 1 · Technology Transformation",
       company: "Deloitte",
       location: "Shanghai, China",
-      startDate: "2026-08-14",
+      startDate: "2026-10",
       endDate: "",
       current: true,
       description: [

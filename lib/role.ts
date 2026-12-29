@@ -2,7 +2,7 @@
  * Deloitte start — copy flips automatically on/after this calendar day
  * in Asia/Shanghai (no redeploy required if the page revalidates).
  */
-export const DELOITTE_START_DATE = "2026-08-14"
+export const DELOITTE_START_DATE = "2026-10-01"
 
 /** YYYY-MM-DD in Asia/Shanghai for a given instant. */
 export function shanghaiDateString(now: Date = new Date()): string {
