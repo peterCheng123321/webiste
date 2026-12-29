@@ -127,7 +127,7 @@ export function AboutApp({ suspended = false }: Props) {
 
   const shanghaiTime = now ? SHANGHAI_TIME_FORMATTER.format(now) : "--:--:--"
   const bootWindow =
-    deloitte?.startDate.replace(/-/g, ".").slice(0, 7) ?? "2026.08"
+    deloitte?.startDate.replace(/-/g, ".").slice(0, 7) ?? "2026.10"
 
   const onTabKeyDown = (
     event: ReactKeyboardEvent<HTMLButtonElement>,
