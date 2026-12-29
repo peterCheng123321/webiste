@@ -119,6 +119,7 @@ export const defaultData: WebsiteData = {
       description: [
         // First bullet is rewritten at display time via deloitteExperienceLead().
         "Full-time Analyst 1 on the Technology Transformation practice in Shanghai.",
+        "Working on LLM/VLM fine-tuning, multi-agent systems (LangGraph, ReAct, MCP), AIOps ontology systems, and production services in Python, Go, PostgreSQL, and Ray Serve.",
         "Focus: helping clients modernize systems, deliver technology-enabled change, and ship reliable digital outcomes.",
         "Building agentic systems and an agentic harness.",
         "Backend and data pipelines in TypeScript, Python, and SQL.",
@@ -169,6 +170,7 @@ export const defaultData: WebsiteData = {
       endDate: "2026-01",
       current: false,
       description: [
+        "Built a multimodal VLM pipeline for cooking action recognition and sequence error detection over 10,000+ video frames with Ray Serve parallel inference (Qwen2.5-VL-7B, Llama 3.1 8B, QwQ-32B on Ray Serve).",
         "Built a medical imaging pipeline integrating the Meta Sapien model with OpenCV to generate robust segmentation masks for overhead patient monitoring across 10,000+ video frames.",
         "Accelerated video ingestion using FFmpeg for high-speed frame extraction, reducing preprocessing latency by 60% and enabling efficient processing of 50+ hours of clinical footage.",
         "Created an image enhancement workflow that dynamically adjusts exposure levels, improving the human detection rate by 80% in low-light clinical environments.",
