@@ -209,25 +209,6 @@ export const defaultData: WebsiteData = {
   ],
   projects: [
     {
-      id: "proj-af",
-      title: "AgentFlow",
-      subtitle: "Local-first legal research · Go, Swift, MLX",
-      year: "2026",
-      description:
-        "Mac-native tool for Chinese legal practice: Go backend, Swift/SwiftUI app with on-device Apple Vision OCR. Local hybrid retrieval (BM25 + dense embeddings, Reciprocal Rank Fusion) with a cross-encoder reranker on MLX; embedding intent router with LLM escalation for low-confidence turns reached 96% mean accuracy (5 seeds × 100 queries eval harness). On a 23-file test corpus, estimated OCR wall time fell from 161s to 13s with zero cloud OCR calls.",
-      tags: ["Go", "Swift", "SwiftUI", "OCR", "RAG", "MLX"],
-    },
-    {
-      id: "proj-le",
-      title: "loop-engineering",
-      subtitle: "Coding-agent loop skills · Claude Code / Agent SDK",
-      year: "2026",
-      description:
-        "Convergence layer for coding-agent loops (Claude Code / Agent SDK): progress ledger, verification gates and escalation rules; an entry skill plus six invariant skills. github.com/peterCheng123321/loop-engineering",
-      tags: ["Claude Code", "Agent SDK", "Open Source"],
-      repoUrl: "https://github.com/peterCheng123321/loop-engineering",
-    },
-    {
       id: "proj1",
       title: "Engineering Course Scheduler",
       subtitle: "Full-stack · React, Node, AWS",
@@ -266,6 +247,25 @@ export const defaultData: WebsiteData = {
         "A VR onboarding experience that walks students through library stacks and digital resources. Built in Unity with custom gesture recognition and interactive scene scripting.",
       tags: ["Unity", "C#", "VR"],
       diagram: "vr",
+    },
+    {
+      id: "proj-af",
+      title: "AgentFlow",
+      subtitle: "Local-first legal research · Go, Swift, MLX",
+      year: "2026",
+      description:
+        "Mac-native tool for Chinese legal practice: Go backend, Swift/SwiftUI app with on-device Apple Vision OCR. Local hybrid retrieval (BM25 + dense embeddings, Reciprocal Rank Fusion) with a cross-encoder reranker on MLX; embedding intent router with LLM escalation for low-confidence turns reached 96% mean accuracy (5 seeds × 100 queries eval harness). On a 23-file test corpus, estimated OCR wall time fell from 161s to 13s with zero cloud OCR calls.",
+      tags: ["Go", "Swift", "SwiftUI", "OCR", "RAG", "MLX"],
+    },
+    {
+      id: "proj-le",
+      title: "loop-engineering",
+      subtitle: "Coding-agent loop skills · Claude Code / Agent SDK",
+      year: "2026",
+      description:
+        "Convergence layer for coding-agent loops (Claude Code / Agent SDK): progress ledger, verification gates and escalation rules; an entry skill plus six invariant skills. github.com/peterCheng123321/loop-engineering",
+      tags: ["Claude Code", "Agent SDK", "Open Source"],
+      repoUrl: "https://github.com/peterCheng123321/loop-engineering",
     },
   ],
   skills: [

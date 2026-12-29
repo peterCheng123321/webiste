@@ -43,15 +43,26 @@ function runCommand(
         defaultData.personalInfo.title,
         defaultData.personalInfo.location,
       ]
-    case "now":
+    case "now": {
+      const ym = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Shanghai",
+        year: "numeric",
+        month: "2-digit",
+      }).format(new Date())
       return defaultData.experiences
         .filter((e) => e.current)
         .map((e) => `${e.title} @ ${e.company}`)
         .concat(
-          defaultData.education[0]
-            ? `${defaultData.education[0].degree} · ${defaultData.education[0].school}`
-            : []
+          defaultData.education
+            .filter((edu) => {
+              if (!edu.endDate) return true
+              const end =
+                edu.endDate.length === 4 ? `${edu.endDate}-12` : edu.endDate
+              return end >= ym
+            })
+            .map((edu) => `${edu.degree} · ${edu.school}`),
         )
+    }
     case "ls":
       return [
         "bio.txt  projects.txt  skills.txt  contact.txt  resume.pdf",
