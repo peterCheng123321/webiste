@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { formatPostDate, getAllSlugs, getPostBySlug } from "@/lib/blog"
 import { BlogMarkdown } from "@/components/blog/blog-markdown"
 import { BlogReadingTracker } from "@/components/blog/blog-reading-tracker"
+import { MarginCoder } from "@/components/margin-coder"
 import { NameFoldNav } from "@/components/name-fold-nav"
 import { googleSans } from "../../fonts/google-sans"
 import "../../home.css"
@@ -42,6 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
         ariaLabel="Back to all notes"
         mobileBackHint="All notes"
       />
+      <MarginCoder mode="article" />
 
       <main className="index-page index-article-page">
         <article>

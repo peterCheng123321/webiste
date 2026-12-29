@@ -59,7 +59,8 @@ body:has(.index-page) ::selection {
 
 /* Shared tokens on both rail and page so the left nav always matches the sheet. */
 .name-fold-rail,
-.index-page {
+.index-page,
+.md-coder-rail-host {
   --bg: #faf9f5;
   --ink: #161513;
   --dim: rgba(22, 21, 19, 0.46);
@@ -313,7 +314,7 @@ body:has(.index-page) ::selection {
 }
 
 .index-groups {
-  padding-top: 22px;
+  padding-top: 18px;
 }
 
 .index-page section {
@@ -973,18 +974,56 @@ body:has(.index-page) ::selection {
    ═══════════════════════════════════════════ */
 
 .index-page .md-coder {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin: 9px 0 0;
+  margin: -2px 0 0;
   padding: 2px 0;
   cursor: default;
   user-select: none;
   vertical-align: top;
-  transform-origin: left center;
+}
+
+.md-coder-stage {
+  position: relative;
+  width: 84px;
+  height: 57.6px;
+  flex: none;
+}
+
+.md-coder-actor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 84px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.md-coder-actor[data-fixed="true"] {
+  position: fixed;
+  z-index: 11;
 }
 
 .md-coder svg {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.md-coder-rail-host {
+  position: fixed;
+  top: 0;
+  left: calc(50% - 484px);
+  width: 84px;
+  z-index: 11;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.md-coder-rail-host svg {
   display: block;
   flex: none;
   overflow: visible;
@@ -994,7 +1033,7 @@ body:has(.index-page) ::selection {
   position: relative;
   display: inline-flex;
   align-items: center;
-  margin-top: -8px;
+  margin-top: 6px;
   color: var(--dim);
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
@@ -1003,6 +1042,20 @@ body:has(.index-page) ::selection {
   letter-spacing: 0.01em;
   white-space: nowrap;
   overflow: hidden;
+}
+
+.md-actor-bubble {
+  display: block;
+  margin-top: 2px;
+  padding-left: 12px;
+  color: var(--dim);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .md-bubble-text {
@@ -1086,6 +1139,14 @@ body:has(.index-page) ::selection {
   }
 
   .index-page::before {
+    display: none;
+  }
+
+  .md-actor-bubble {
+    display: none;
+  }
+
+  .md-coder-rail-host {
     display: none;
   }
 }

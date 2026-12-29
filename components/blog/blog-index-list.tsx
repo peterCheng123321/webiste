@@ -2,6 +2,27 @@
 
 import Link from "next/link"
 import { useMemo, useState } from "react"
+import { motion, useReducedMotion, type Variants } from "motion/react"
+
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
+
+const listVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.03,
+    },
+  },
+}
+
+const rowVariants: Variants = {
+  hidden: { opacity: 0, y: 6 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.34, ease: EASE },
+  },
+}
 
 type Filter = "all" | "systems" | "ai" | "field"
 
@@ -26,6 +47,7 @@ function groupsFor(post: Post) {
 }
 
 export function BlogIndexList({ posts }: { posts: Post[] }) {
+  const reduceMotion = useReducedMotion() ?? false
   const [filter, setFilter] = useState<Filter>("all")
   const visible = useMemo(
     () => posts.filter((post) => filter === "all" || groupsFor(post).has(filter)),
@@ -60,9 +82,15 @@ export function BlogIndexList({ posts }: { posts: Post[] }) {
         </span>
       </div>
 
-      <ol className="index-notes-list">
+      <motion.ol
+        key={filter}
+        className="index-notes-list"
+        variants={listVariants}
+        initial={reduceMotion ? false : "hidden"}
+        animate="visible"
+      >
         {visible.map((post) => (
-          <li key={post.slug}>
+          <motion.li key={post.slug} variants={rowVariants}>
             <Link
               href={`/blog/${post.slug}`}
               className="index-row-link index-note-row-link"
@@ -77,9 +105,9 @@ export function BlogIndexList({ posts }: { posts: Post[] }) {
                 <time dateTime={post.date}>{post.formattedDate}</time>
               </span>
             </Link>
-          </li>
+          </motion.li>
         ))}
-      </ol>
+      </motion.ol>
     </>
   )
 }

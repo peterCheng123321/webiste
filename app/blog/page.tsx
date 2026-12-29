@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { formatPostDate, getAllPosts } from "@/lib/blog"
 import { BlogIndexList } from "@/components/blog/blog-index-list"
 import { BlogListTracker } from "@/components/blog/blog-list-tracker"
+import { MarginCoder } from "@/components/margin-coder"
 import { NameFoldNav } from "@/components/name-fold-nav"
 import { googleSans } from "../fonts/google-sans"
 import "../home.css"
@@ -23,6 +24,7 @@ export default function BlogIndexPage() {
         ariaLabel="Back to portfolio"
         mobileBackHint="Portfolio"
       />
+      <MarginCoder mode="notes-index" />
 
       <main className="index-page">
         <header className="index-notes-head">
