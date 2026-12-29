@@ -101,7 +101,7 @@ Local-first doesn’t mean local-only. There are two places where I deliberately
 
 The first is the answer side of RAG: once retrieval has narrowed the corpus to a few highly-relevant chunks, drafting a 800-word legal memo that synthesizes 《劳动法》 with the client’s specific facts requires reasoning capacity that local 7B-class models on a 32GB Mac can’t quite match. DeepSeek-V3 handles long-context Chinese legal reasoning at a quality-per-dollar that’s hard to argue with: roughly $0.27 per million input tokens, full Chinese fluency, and reliable structured-output adherence.
 
-The second is the router escalation path. When the embed-router’s top-1 cosine score is within 0.05 of its second choice, I treat the classification as low-confidence and escalate to DeepSeek with the three intent descriptions inlined into a small system prompt. This costs ~80–120ms and a few hundred tokens, but it’s the difference between confidently routing 96% of traffic and silently misrouting the remaining 4%.
+The second is the router escalation path. When the embed-router’s top-1 cosine score is within 0.05 of its second choice, I treat the classification as low-confidence and escalate to DeepSeek with the three intent descriptions inlined into a small system prompt. This costs ~80–120ms and a few hundred tokens, but it’s the difference between confidently reaching 96% mean accuracy and silently misrouting the remaining 4%.
 
 The actual call shape is unsurprising — OpenAI-compatible chat completions, with strict timeouts and a context-window guardrail before the request is built:
 

@@ -28,8 +28,8 @@ export function deloitteStatusMeta(now: Date = new Date()): string {
 
 export function deloitteRoleLine(now: Date = new Date()): string {
   return hasStartedAtDeloitte(now)
-    ? "Analyst · Technology Transformation"
-    : "Incoming Analyst · Technology Transformation"
+    ? "Analyst 1 · Technology Transformation"
+    : "Incoming Analyst 1 · Technology Transformation"
 }
 
 export function deloitteHeroPrefix(now: Date = new Date()): string {

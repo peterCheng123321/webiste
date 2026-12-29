@@ -30,7 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata = {
-  title: "Zhongquan Cheng — Analyst · Technology Transformation",
+  title: "Zhongquan Cheng — Analyst 1 · Technology Transformation",
   description: deloitteMetadataDescription(),
 }
 

@@ -36,10 +36,10 @@ function buildStations(now: Date) {
     {
       id: "washu" as const,
       label: "WashU",
-      meta: "M.S. CS · live",
-      phase: "ACTIVE / RESEARCH",
+      meta: "M.S. CS · 2026",
+      phase: "ARCHIVED / RESEARCH",
       detail:
-        "Applied ML, computer vision, and reliable data pipelines are running now.",
+        "Applied ML, computer vision, and reliable data pipelines came online here.",
     },
     {
       id: "deloitte" as const,

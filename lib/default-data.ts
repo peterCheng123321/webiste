@@ -76,7 +76,7 @@ export interface WebsiteData {
 export const defaultData: WebsiteData = {
   personalInfo: {
     name: "Zhongquan Cheng",
-    title: "Analyst · Technology Transformation",
+    title: "Analyst 1 · Technology Transformation",
     // Prefer lib/role.deloitteBio() for date-aware copy on the site.
     bio: "Analyst 1 at Deloitte (Technology Transformation) in Shanghai — previously building backends and applied ML at WashU and Undergraduation.com. My work sits between reliable engineering and research: server optimization, sensor pipelines, and computer-vision segmentation for health.",
     location: "Shanghai",
@@ -93,16 +93,18 @@ export const defaultData: WebsiteData = {
       degree: "M.S. in Computer Science",
       location: "St. Louis, MO",
       startDate: "2025-08",
-      endDate: "2027-05",
-      notes: "Expected · Focus: Software Engineering, Data Systems, Applied ML",
+      endDate: "2026-01",
+      notes:
+        "M.S. 2026, GPA 3.7 · Coursework: Advanced Algorithms, Distributed Systems, Machine Learning, Computer Vision",
     },
     {
       id: "edu2",
       school: "Syracuse University",
       degree: "B.S. in Computer Science",
       location: "Syracuse, NY",
-      startDate: "2021-09",
+      startDate: "2021-08",
       endDate: "2025-05",
+      notes: "Major GPA 3.5",
     },
   ],
   experiences: [
@@ -118,20 +120,25 @@ export const defaultData: WebsiteData = {
         // First bullet is rewritten at display time via deloitteExperienceLead().
         "Full-time Analyst 1 on the Technology Transformation practice in Shanghai.",
         "Focus: helping clients modernize systems, deliver technology-enabled change, and ship reliable digital outcomes.",
+        "Building agentic systems and an agentic harness.",
+        "Backend and data pipelines in TypeScript, Python, and SQL.",
         "Bringing backend engineering, applied ML, and research experience into consulting delivery.",
       ],
       type: "professional",
     },
     {
       id: "exp1",
-      title: "Backend Engineering Intern",
+      title: "Backend Intern",
       company: "Undergraduation.com",
       location: "Remote",
       startDate: "2025-09",
       endDate: "2026",
       current: false,
       description: [
-        "Cut average API response time from 2.3s to 1.2s (45%) by refactoring queries and adding composite indexes on hot paths.",
+        "Cut average API response time by about 48% (2.3s → 1.2s) by refactoring queries and adding composite indexes on hot paths.",
+        "Designed a distributed request pipeline using Server-Sent Events (SSE) and Vercel serverless functions, enabling asynchronous tool execution to support 50+ concurrent users with zero blocking.",
+        "Implemented a fault-tolerant LLM gateway with automated failover logic, using latency-based A/B provider selection to maintain 99.9% uptime and optimise token costs during provider outages.",
+        "Optimised PostgreSQL performance with a composite-key caching strategy, eliminating 40% of redundant queries and reducing database load while keeping data consistent in real time.",
         "Built RESTful endpoints in Node.js / Express for the student-profile and application-tracking flows.",
         "Modernized legacy server modules toward a cleaner OOP / service-oriented layout, reducing coupling between domains.",
         "Instrumented backend logging and set up automated alerts for latency and error-rate regressions.",
@@ -149,22 +156,22 @@ export const defaultData: WebsiteData = {
       description: [
         "Ramped on the Qingfeng data warehouse in the first week and shipped weekly sales trend analyses to business stakeholders.",
         "Built sales forecasting models (XGBoost, Random Forest) reaching 92% accuracy on held-out weeks.",
-        "Proposed warehouse-side ETL changes that improved downstream extraction efficiency by ~40%.",
+        "Automated ETL pipelines against the data warehouse with optimised SQL (CTEs, indexing), reducing data extraction latency by 40% for downstream reporting.",
       ],
       type: "professional",
     },
     {
       id: "res1",
-      title: "Graduate Researcher",
+      title: "Computer Vision Researcher",
       company: "AI for Health Institute · WashU",
       location: "St. Louis, MO",
-      startDate: "2025-08",
-      endDate: "",
-      current: true,
+      startDate: "2025-01",
+      endDate: "2026-01",
+      current: false,
       description: [
-        "Building a segmentation pipeline on overhead patient video for downstream behavioral analysis.",
-        "Adapted SAM-based vision models for robust mask generation under occlusion and low-light conditions.",
-        "Tuning the pipeline for real-time inference while preserving mask stability across frames.",
+        "Built a medical imaging pipeline integrating the Meta Sapien model with OpenCV to generate robust segmentation masks for overhead patient monitoring across 10,000+ video frames.",
+        "Accelerated video ingestion using FFmpeg for high-speed frame extraction, reducing preprocessing latency by 60% and enabling efficient processing of 50+ hours of clinical footage.",
+        "Created an image enhancement workflow that dynamically adjusts exposure levels, improving the human detection rate by 80% in low-light clinical environments.",
       ],
       type: "research",
     },
@@ -178,7 +185,8 @@ export const defaultData: WebsiteData = {
       current: false,
       description: [
         "Shipped an Android app (Kotlin/Java) collecting IMU and audio data from consented participants for a depression-detection study.",
-        "Trained CNN / LSTM models on sensor streams, reaching 87% classification accuracy on the labeled cohort.",
+        "Designed a hybrid CNN-LSTM neural network to capture temporal anomalies in high-frequency IMU time-series data, achieving 87% accuracy in detecting depression biomarkers.",
+        "Containerised the ML training pipeline using Docker Compose, cutting environment setup time from 2 hours to 5 minutes and ensuring reproducibility across compute nodes.",
         "Partnered with the clinical team to ensure HIPAA-aligned data handling and storage.",
       ],
       type: "research",
@@ -200,6 +208,25 @@ export const defaultData: WebsiteData = {
     },
   ],
   projects: [
+    {
+      id: "proj-af",
+      title: "AgentFlow",
+      subtitle: "Local-first legal research · Go, Swift, MLX",
+      year: "2026",
+      description:
+        "Mac-native tool for Chinese legal practice: Go backend, Swift/SwiftUI app with on-device Apple Vision OCR. Local hybrid retrieval (BM25 + dense embeddings, Reciprocal Rank Fusion) with a cross-encoder reranker on MLX; embedding intent router with LLM escalation for low-confidence turns reached 96% mean accuracy (5 seeds × 100 queries eval harness). On a 23-file test corpus, estimated OCR wall time fell from 161s to 13s with zero cloud OCR calls.",
+      tags: ["Go", "Swift", "SwiftUI", "OCR", "RAG", "MLX"],
+    },
+    {
+      id: "proj-le",
+      title: "loop-engineering",
+      subtitle: "Coding-agent loop skills · Claude Code / Agent SDK",
+      year: "2026",
+      description:
+        "Convergence layer for coding-agent loops (Claude Code / Agent SDK): progress ledger, verification gates and escalation rules; an entry skill plus six invariant skills. github.com/peterCheng123321/loop-engineering",
+      tags: ["Claude Code", "Agent SDK", "Open Source"],
+      repoUrl: "https://github.com/peterCheng123321/loop-engineering",
+    },
     {
       id: "proj1",
       title: "Engineering Course Scheduler",
@@ -249,6 +276,8 @@ export const defaultData: WebsiteData = {
     { id: "s5", name: "C#", category: "languages" },
     { id: "s6", name: "R", category: "languages" },
     { id: "s7", name: "SQL", category: "languages" },
+    { id: "s23", name: "Go", category: "languages" },
+    { id: "s24", name: "Haskell", category: "languages" },
 
     { id: "s8", name: "PyTorch", category: "ml" },
     { id: "s9", name: "scikit-learn", category: "ml" },
@@ -257,6 +286,13 @@ export const defaultData: WebsiteData = {
     { id: "s12", name: "SARIMAX", category: "ml" },
     { id: "s13", name: "SAM / Segmentation", category: "ml" },
     { id: "s14", name: "MFCC / FFT", category: "ml" },
+    { id: "s25", name: "TensorFlow", category: "ml" },
+    { id: "s26", name: "OpenCV", category: "ml" },
+    { id: "s27", name: "FFmpeg", category: "ml" },
+    { id: "s28", name: "CNN-LSTM", category: "ml" },
+    { id: "s29", name: "LLM fine-tuning & orchestration", category: "ml" },
+    { id: "s30", name: "Meta Sapien", category: "ml" },
+    { id: "s31", name: "PEFT", category: "ml" },
 
     { id: "s15", name: "Android (Kotlin / Java)", category: "mobile" },
     { id: "s16", name: "Unity", category: "mobile" },
@@ -267,6 +303,12 @@ export const defaultData: WebsiteData = {
     { id: "s20", name: "AWS", category: "tools" },
     { id: "s21", name: "Docker", category: "tools" },
     { id: "s22", name: "Git", category: "tools" },
+    { id: "s32", name: "Supabase", category: "tools" },
+    { id: "s33", name: "Redis", category: "tools" },
+    { id: "s34", name: "Pinecone", category: "tools" },
+    { id: "s35", name: "Linux", category: "tools" },
+    { id: "s36", name: "Vercel", category: "tools" },
+    { id: "s37", name: "REST APIs", category: "tools" },
   ],
   awards: [
     {
