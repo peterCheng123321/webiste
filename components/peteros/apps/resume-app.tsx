@@ -20,11 +20,11 @@ export function ResumeApp() {
         <dl className="resume-file-meta">
           <div>
             <dt>Pages</dt>
-            <dd>1</dd>
+            <dd>2</dd>
           </div>
           <div>
             <dt>Size</dt>
-            <dd>105 KB</dd>
+            <dd>71 KB</dd>
           </div>
           <div>
             <dt>Format</dt>
@@ -32,7 +32,7 @@ export function ResumeApp() {
           </div>
           <div>
             <dt>Updated</dt>
-            <dd>Feb 19, 2026</dd>
+            <dd>Dec 29, 2026</dd>
           </div>
         </dl>
 
@@ -46,14 +46,14 @@ export function ResumeApp() {
         </div>
 
         <p className="resume-inspector-note">
-          Public résumé · one-page preview
+          Public résumé · two-page preview
         </p>
       </aside>
 
       <section className="resume-viewer" aria-label="Résumé preview">
         <div className="resume-viewer-bar">
           <span>resume.pdf</span>
-          <span className="resume-viewer-hint">1 page · Fit width</span>
+          <span className="resume-viewer-hint">2 pages · Fit width</span>
         </div>
         <iframe
           src="/resume.pdf#view=FitH&toolbar=1"
@@ -61,7 +61,7 @@ export function ResumeApp() {
           className="resume-iframe"
         />
         <div className="resume-viewer-status">
-          <span>Page 1 of 1</span>
+          <span>Page 1 of 2</span>
           <a href="/resume.pdf" target="_blank" rel="noreferrer">
             Open PDF in new tab
           </a>

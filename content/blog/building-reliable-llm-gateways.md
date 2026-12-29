@@ -35,7 +35,7 @@ This note is from building a gateway in front of multiple providers for a real c
 | Signal | Result |
 |--------|--------|
 | Uptime on the gateway path | **99.9%** |
-| Redundant queries | **~40%** reduction |
+| Redundant queries | **40%** reduction |
 | Concurrent users on the async path | **50+** without blocking |
 
 ## Takeaways

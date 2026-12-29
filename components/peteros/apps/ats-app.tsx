@@ -20,9 +20,9 @@ const KEYWORDS = [
   { k: "internship", w: 4 },
 ]
 
-const SAMPLE = `Backend engineering intern with experience in Node.js, TypeScript, and PostgreSQL.
+const SAMPLE = `Backend intern with experience in Node.js, TypeScript, and PostgreSQL.
 Built ML pipelines with PyTorch for computer vision segmentation.
-Cut API latency 45% and shipped REST endpoints on AWS.`
+Cut average API response time by about 48% (2.3s → 1.2s). Built RESTful endpoints in Node.js / Express for the student-profile and application-tracking flows.`
 
 const STAGES = ["Ingest", "Parse", "Keywords", "Score", "Route"] as const
 
