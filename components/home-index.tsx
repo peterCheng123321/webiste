@@ -2,6 +2,13 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  type Variants,
+} from "motion/react"
 import type {
   Award,
   Education,
@@ -43,6 +50,50 @@ const SKILL_GROUPS: Array<{ key: Skill["category"]; label: string }> = [
   { key: "mobile", label: "Mobile & VR" },
   { key: "tools", label: "Systems" },
 ]
+
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
+
+const SECTION_VIEWPORT = {
+  once: true,
+  amount: "some" as const,
+  margin: "0px 0px -20px 0px",
+}
+
+const sectionVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.032,
+    },
+  },
+}
+
+const headingVariants: Variants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.38, ease: EASE },
+  },
+}
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 7 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.34, ease: EASE },
+  },
+}
+
+const footerVariants: Variants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.38, ease: EASE },
+  },
+}
 
 function formatYearLabel(exp: Experience, deloitteStatus: string): string {
   if (exp.id === "exp0") return deloitteStatus
@@ -87,6 +138,13 @@ export function HomeIndex({
   github,
   linkedin,
 }: Props) {
+  const reduceMotion = useReducedMotion() ?? false
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  })
   const [openExpId, setOpenExpId] = useState<string | null>(null)
   const [openProjId, setOpenProjId] = useState<string | null>(null)
 
@@ -98,11 +156,29 @@ export function HomeIndex({
     setOpenProjId((cur) => (cur === id ? null : id))
   }
 
+  const sectionInitial = reduceMotion ? false : "hidden"
+
   return (
     <>
+      {!reduceMotion ? (
+        <motion.div
+          className="index-scroll-line"
+          aria-hidden="true"
+          style={{ scaleX }}
+        />
+      ) : null}
+
       <div className="index-groups">
-        <section aria-labelledby="index-exp-heading">
-          <h2 id="index-exp-heading">Experience</h2>
+        <motion.section
+          aria-labelledby="index-exp-heading"
+          variants={sectionVariants}
+          initial={sectionInitial}
+          whileInView="visible"
+          viewport={SECTION_VIEWPORT}
+        >
+          <motion.h2 id="index-exp-heading" variants={headingVariants}>
+            Experience
+          </motion.h2>
           <ul>
             {experiences.map((exp) => {
               const isOpen = openExpId === exp.id
@@ -113,8 +189,9 @@ export function HomeIndex({
                 : exp.description
 
               return (
-                <li
+                <motion.li
                   key={exp.id}
+                  variants={itemVariants}
                   className={`index-entry${isOpen ? " is-open" : ""}`}
                 >
                   <button
@@ -164,21 +241,30 @@ export function HomeIndex({
                       </div>
                     </div>
                   </div>
-                </li>
+                </motion.li>
               )
             })}
           </ul>
-        </section>
+        </motion.section>
 
-        <section aria-labelledby="index-proj-heading">
-          <h2 id="index-proj-heading">Projects</h2>
+        <motion.section
+          aria-labelledby="index-proj-heading"
+          variants={sectionVariants}
+          initial={sectionInitial}
+          whileInView="visible"
+          viewport={SECTION_VIEWPORT}
+        >
+          <motion.h2 id="index-proj-heading" variants={headingVariants}>
+            Projects
+          </motion.h2>
           <ul>
             {projects.map((project) => {
               const isOpen = openProjId === project.id
 
               return (
-                <li
+                <motion.li
                   key={project.id}
+                  variants={itemVariants}
                   className={`index-entry${isOpen ? " is-open" : ""}`}
                 >
                   <button
@@ -218,17 +304,25 @@ export function HomeIndex({
                       </div>
                     </div>
                   </div>
-                </li>
+                </motion.li>
               )
             })}
           </ul>
-        </section>
+        </motion.section>
 
-        <section aria-labelledby="index-notes-heading">
-          <h2 id="index-notes-heading">Notes</h2>
+        <motion.section
+          aria-labelledby="index-notes-heading"
+          variants={sectionVariants}
+          initial={sectionInitial}
+          whileInView="visible"
+          viewport={SECTION_VIEWPORT}
+        >
+          <motion.h2 id="index-notes-heading" variants={headingVariants}>
+            Notes
+          </motion.h2>
           <ul>
             {latestPosts.map((post) => (
-              <li key={post.slug}>
+              <motion.li key={post.slug} variants={itemVariants}>
                 <Link
                   className="index-row-link index-note-row-link"
                   href={`/blog/${post.slug}`}
@@ -247,9 +341,9 @@ export function HomeIndex({
                     </time>
                   </span>
                 </Link>
-              </li>
+              </motion.li>
             ))}
-            <li>
+            <motion.li variants={itemVariants}>
               <Link className="index-row-link index-row-more" href="/blog">
                 <span className="index-item">
                   <span className="index-note">
@@ -260,15 +354,23 @@ export function HomeIndex({
                   </span>
                 </span>
               </Link>
-            </li>
+            </motion.li>
           </ul>
-        </section>
+        </motion.section>
 
-        <section aria-labelledby="index-edu-heading">
-          <h2 id="index-edu-heading">Education</h2>
+        <motion.section
+          aria-labelledby="index-edu-heading"
+          variants={sectionVariants}
+          initial={sectionInitial}
+          whileInView="visible"
+          viewport={SECTION_VIEWPORT}
+        >
+          <motion.h2 id="index-edu-heading" variants={headingVariants}>
+            Education
+          </motion.h2>
           <ul>
             {education.map((edu) => (
-              <li key={edu.id}>
+              <motion.li key={edu.id} variants={itemVariants}>
                 <div className="index-line">
                   <span className="index-item">
                     <span className="index-name">{edu.school}</span>
@@ -281,16 +383,24 @@ export function HomeIndex({
                     {edu.startDate.slice(0, 4)}–{edu.endDate.slice(0, 4)}
                   </span>
                 </div>
-              </li>
+              </motion.li>
             ))}
           </ul>
-        </section>
+        </motion.section>
 
-        <section aria-labelledby="index-awards-heading">
-          <h2 id="index-awards-heading">Recognition</h2>
+        <motion.section
+          aria-labelledby="index-awards-heading"
+          variants={sectionVariants}
+          initial={sectionInitial}
+          whileInView="visible"
+          viewport={SECTION_VIEWPORT}
+        >
+          <motion.h2 id="index-awards-heading" variants={headingVariants}>
+            Recognition
+          </motion.h2>
           <ul>
             {awards.map((award) => (
-              <li key={award.id}>
+              <motion.li key={award.id} variants={itemVariants}>
                 <div className="index-line">
                   <span className="index-item">
                     <span className="index-name">{award.title}</span>
@@ -298,13 +408,21 @@ export function HomeIndex({
                   </span>
                   <span className="index-when">{award.year}</span>
                 </div>
-              </li>
+              </motion.li>
             ))}
           </ul>
-        </section>
+        </motion.section>
 
-        <section aria-labelledby="index-stack-heading">
-          <h2 id="index-stack-heading">Stack</h2>
+        <motion.section
+          aria-labelledby="index-stack-heading"
+          variants={sectionVariants}
+          initial={sectionInitial}
+          whileInView="visible"
+          viewport={SECTION_VIEWPORT}
+        >
+          <motion.h2 id="index-stack-heading" variants={headingVariants}>
+            Stack
+          </motion.h2>
           <ul>
             {SKILL_GROUPS.map(({ key, label }) => {
               const items = skills
@@ -312,23 +430,31 @@ export function HomeIndex({
                 .map((skill) => skill.name)
               if (items.length === 0) return null
               return (
-                <li key={key}>
+                <motion.li key={key} variants={itemVariants}>
                   <div className="index-line">
                     <span className="index-item index-stack-item">
                       <span className="index-name">{label}</span>
                       <span className="index-note"> — {items.join(", ")}</span>
                     </span>
                   </div>
-                </li>
+                </motion.li>
               )
             })}
           </ul>
-        </section>
+        </motion.section>
 
-        <section aria-labelledby="index-elsewhere-heading">
-          <h2 id="index-elsewhere-heading">Elsewhere</h2>
+        <motion.section
+          aria-labelledby="index-elsewhere-heading"
+          variants={sectionVariants}
+          initial={sectionInitial}
+          whileInView="visible"
+          viewport={SECTION_VIEWPORT}
+        >
+          <motion.h2 id="index-elsewhere-heading" variants={headingVariants}>
+            Elsewhere
+          </motion.h2>
           <ul>
-            <li>
+            <motion.li variants={itemVariants}>
               <a className="index-row-link" href={`mailto:${email}`}>
                 <span className="index-item">
                   <span className="index-name">Email</span>
@@ -337,8 +463,8 @@ export function HomeIndex({
                   </span>
                 </span>
               </a>
-            </li>
-            <li>
+            </motion.li>
+            <motion.li variants={itemVariants}>
               <a
                 className="index-row-link"
                 href="/resume.pdf"
@@ -353,9 +479,9 @@ export function HomeIndex({
                   </span>
                 </span>
               </a>
-            </li>
+            </motion.li>
             {github ? (
-              <li>
+              <motion.li variants={itemVariants}>
                 <a
                   className="index-row-link"
                   href={github}
@@ -369,10 +495,10 @@ export function HomeIndex({
                     </span>
                   </span>
                 </a>
-              </li>
+              </motion.li>
             ) : null}
             {linkedin ? (
-              <li>
+              <motion.li variants={itemVariants}>
                 <a
                   className="index-row-link"
                   href={linkedin}
@@ -386,9 +512,9 @@ export function HomeIndex({
                     </span>
                   </span>
                 </a>
-              </li>
+              </motion.li>
             ) : null}
-            <li className="index-desktop-only">
+            <motion.li variants={itemVariants} className="index-desktop-only">
               <Link className="index-row-link" href="/os" prefetch={false}>
                 <span className="index-item">
                   <span className="index-name">PeterOS</span>
@@ -398,24 +524,30 @@ export function HomeIndex({
                   </span>
                 </span>
               </Link>
-            </li>
-            <li className="index-mobile-only">
+            </motion.li>
+            <motion.li variants={itemVariants} className="index-mobile-only">
               <p className="index-line">
                 <span className="index-item">
                   <span className="index-note">PeterOS · desktop only</span>
                 </span>
               </p>
-            </li>
+            </motion.li>
           </ul>
-        </section>
+        </motion.section>
       </div>
 
-      <footer className="index-foot">
+      <motion.footer
+        className="index-foot"
+        variants={footerVariants}
+        initial={sectionInitial}
+        whileInView="visible"
+        viewport={SECTION_VIEWPORT}
+      >
         <span>
           {languages.map((lang) => `${lang.name} (${lang.level})`).join(" · ")}
         </span>
         <span className="index-foot-mark">{location} · UTC+08:00 · 2026</span>
-      </footer>
+      </motion.footer>
     </>
   )
 }

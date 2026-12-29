@@ -7,6 +7,7 @@ import {
 } from "@/lib/role"
 import { NameFoldNav } from "@/components/name-fold-nav"
 import { HomeIndex } from "@/components/home-index"
+import { MarginCoder } from "@/components/margin-coder"
 import { googleSans } from "./fonts/google-sans"
 import "./home.css"
 
@@ -59,6 +60,7 @@ export default function Home() {
           {primaryEdu ? (
             <p className="index-dim">{primaryEdu.degree} · WashU.</p>
           ) : null}
+          <MarginCoder />
         </div>
 
         <HomeIndex
